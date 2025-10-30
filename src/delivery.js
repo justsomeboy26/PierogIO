@@ -4,36 +4,18 @@
  * @param {Object} order - The order object
  * @param {Object} delivery - Delivery information with zone and rush properties
  * @param {Object} profile - Customer profile with tier property
+ * @param {string|null} coupon - Optional coupon code
  * @returns {number} - Delivery fee in cents
  */
-function deliveryFee(order, delivery, profile) {
-  // Calculate discounted subtotal for free delivery threshold
-  let discountedSubtotal = 0;
-  for (const item of order.items) {
-    discountedSubtotal += item.unitPriceCents * item.qty;
-  }
+const { subtotal } = require('./subtotal');
+const { discounts } = require('./discounts');
 
-  // Apply volume discounts to subtotal
-  const volumeDiscounts = {
-    'guest': { 12: 0.05, 24: 0.10 },
-    'regular': { 12: 0.08, 24: 0.12 },
-    'vip': { 12: 0.05, 24: 0.10 }
-  };
-
-  // Fetch discounts based on customer's tier
-  const tierDiscounts = volumeDiscounts[profile.tier] || volumeDiscounts['guest'];
-  let totalVolumeDiscount = 0;
-
-  for (const item of order.items) {
-    let itemSubtotal = item.unitPriceCents * item.qty;
-    if (item.qty >= 24 && tierDiscounts[24]) {
-      totalVolumeDiscount += Math.floor(itemSubtotal * tierDiscounts[24]);
-    } else if (item.qty >= 12 && tierDiscounts[12]) {
-      totalVolumeDiscount += Math.floor(itemSubtotal * tierDiscounts[12]);
-    }
-  }
-
-  discountedSubtotal -= totalVolumeDiscount;
+function deliveryFee(order, delivery, profile, coupon = null) {
+  // total before discounts (includes add-ons)
+  const t = subtotal(order);
+  // total discounts (volume + coupon)
+  const td = discounts(order, profile, coupon);
+  const ad = t - td;
 
   const freeDeliveryThresholds = {
     'guest': 5000,    // $50
@@ -41,29 +23,15 @@ function deliveryFee(order, delivery, profile) {
     'vip': 3000       // $30
   };
 
-  // Use tier-specific threshold, default to guest if tier not recognized
-  let threshold = freeDeliveryThresholds[profile.tier];
-  if (!threshold) {
-    threshold = freeDeliveryThresholds['guest'];
+  let threshold = freeDeliveryThresholds[profile && profile.tier] || freeDeliveryThresholds['guest'];
+
+  // If discounted subtotal meets or exceeds threshold -> free base delivery (only rush if present)
+  if (ad >= threshold) {
+    return delivery.rush ? 299 : 0;
   }
 
-  if (discountedSubtotal > threshold) {
-    if (delivery.rush) {
-      return 299;
-    }
-    return 0;
-  }
-
-  // Base delivery fee by zone
-  let fee = 0;
-
-  for (const item of order.items) {
-    if (delivery.zone === 'local') {
-      fee += 399;
-    } else if (delivery.zone === 'outer') {
-      fee += 699;
-    }
-  }
+  // Base delivery fee (single fee per order)
+  let fee = delivery.zone === 'local' ? 399 : 699;
 
   if (delivery.rush) {
     fee += 299;
