@@ -15,9 +15,6 @@ function tax(order, delivery) {
     const itemTotal = item.unitPriceCents * item.qty;
 
     if (item.kind === 'frozen') {
-      const taxRate = TaxAPI.lookup(item.kind);
-      const itemTax = Math.floor(itemTotal * taxRate);
-      totalTax += itemTax;
       hasHotItems = false;
     }
     if (item.kind === 'hot') {
