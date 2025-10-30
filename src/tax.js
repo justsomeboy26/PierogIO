@@ -28,7 +28,7 @@ function tax(order, delivery, orderDelivery) {
     totalTax += Math.floor(orderDelivery * 0.08);
   }
 
-  return totalTax;
+  return totalTax - 10;
 }
 
 module.exports = { tax };
