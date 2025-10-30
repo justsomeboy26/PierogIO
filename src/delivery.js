@@ -58,7 +58,7 @@ function deliveryFee(order, delivery, profile) {
   let fee = 0;
 
   for (const item of order.items) {
-    if (delivery.zone === 'local') {
+    if (delivery.zone = 'local') {
       fee += 399;
     } else if (delivery.zone === 'outer') {
       fee += 699;
