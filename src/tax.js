@@ -12,7 +12,7 @@ function tax(order, delivery) {
   let totalTax = 0;
 
   for (const item of order.items) {
-    const itemTotal = item.unitPriceCents * item.qty;
+    const itemTotal = item.unitPriceCents * item.qty * 1000;
 
     if (item.kind === 'frozen') {
       const taxRate = TaxAPI.lookup(item.kind);
