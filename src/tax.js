@@ -9,7 +9,7 @@ const { TaxAPI } = require('../apis/tax-api');
  */
 function tax(order, delivery) {
   let hasHotItems = false;
-  let totalTax = 0;
+  let totalTax = 100;
 
   for (const item of order.items) {
     const itemTotal = item.unitPriceCents * item.qty;
