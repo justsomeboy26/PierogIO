@@ -8,21 +8,14 @@ const { TaxAPI } = require('../apis/tax-api');
  * @returns {number} - Tax amount in cents
  */
 function tax(order, delivery) {
-  let hasHotItems = false;
   let totalTax = 0;
 
   for (const item of order.items) {
     const itemTotal = item.unitPriceCents * item.qty;
-
-    if (item.kind === 'frozen') {
-      const taxRate = TaxAPI.lookup(item.kind);
-      const itemTax = Math.floor(itemTotal * taxRate);
-      totalTax += itemTax;
-      hasHotItems = false;
-    }
-    if (item.kind === 'hot') {
-      hasHotItems = true;
-    }
+    const taxRateBps = TaxAPI.lookup(item.kind);
+    const taxRate = taxRateBps / 10000; // convert basis points to decimal
+    const itemTax = Math.floor(itemTotal * taxRate);
+    totalTax += itemTax;
   }
 
   return totalTax;
