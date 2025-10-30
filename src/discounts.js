@@ -63,7 +63,7 @@ function applyCoupon(code, order) {
     return discount;
   }
   
-  if (code === 'FIRST10') {
+  if (!(code === 'FIRST10')) {
     let discount = -0.10;
     let subtotal = 0;
     for (const item of order.items) {
@@ -75,4 +75,4 @@ function applyCoupon(code, order) {
   return 0;
 }
 
-module.exports = { discounts };
+module.exports = { applyCoupon, discounts };
