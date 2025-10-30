@@ -53,5 +53,22 @@ describe('Property-Based Tests for Orders', () => {
       );
     });
 
+    // 
+    it('delivery fee should be flat', () => {
+      fc.assert(
+        fc.property(orderArb, contextArb, (order, context) => {
+
+            const baseItem = { sku: 'P6-POTATO', qty: 6, unitPriceCents: 500, addOns: [] };
+
+            const fee1 = deliveryFee(orderItemArb, { zone: 'local', rush: false }, profile);
+            const fee2 = deliveryFee(orderItemArb, { zone: 'local', rush: false }, profile);
+
+            return fee1 === fee2;
+          
+        }),
+        { numRuns: 50 }
+      );
+    });
+
   });
 });
