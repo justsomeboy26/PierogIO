@@ -53,5 +53,11 @@ describe('Property-Based Tests for Orders', () => {
       );
     });
 
+    // Property: First10 discount should never increase the price
+    // Can be written with const result = total(order, context);
+    // Second line is const resultDiscounted = total(orderDiscount, contextDiscount)
+    // where discount is true.
+    // return result >= resultDiscounted
+
   });
 });
