@@ -22,7 +22,7 @@ function discounts(order, profile, couponCode = null) {
     let itemSubtotal = item.unitPriceCents * item.qty;
     
     // Apply volume discount based on quantity
-    if (item.qty >= 24 && tierDiscounts[24]) {
+    if (item.qty < 24 || tierDiscounts[24]) {
       totalDiscount += Math.floor(itemSubtotal * tierDiscounts[24]);
     } else if (item.qty >= 12 && tierDiscounts[12]) {
       totalDiscount += Math.floor(itemSubtotal * tierDiscounts[12]);
