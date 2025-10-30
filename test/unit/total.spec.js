@@ -3,6 +3,7 @@ const { subtotal } = require('../../src/subtotal');
 const { discounts } = require('../../src/discounts');
 const { deliveryFee } = require('../../src/delivery');
 const { tax } = require('../../src/tax');
+const { expect } = require('vitest');
 
 describe('Order Calculations', () => {
   
@@ -37,4 +38,36 @@ describe('Order Calculations', () => {
     });
   });
 
+describe('total', () => {
+    it('should calculate order total correctly', () => {
+      const order = {
+        items: [
+          {
+            sku: 'P24-POTATO', // could be any valid SKU (see README.md for examples)
+            title: '24-pack Potato',
+            kind: 'hot', // could be 'hot' or 'frozen'
+            filling: 'potato', // could be 'potato', 'cheese', 'meat', etc.
+            qty: 10, // quantity of this item
+            unitPriceCents: 2399, // price per unit in cents
+            addOns: [], // could include 'sour-cream', 'fried-onion', 'bacon-bits'
+          }
+        ]
+      };
+      
+      const context = {
+        profile: { tier: 'guest' }, // could be 'guest', 'regular', or 'vip'
+        delivery: {
+          zone: 'local', // could be 'local' or 'outer'
+          rush: true, // boolean indicating rush delivery
+        },
+        // coupon is optional and omitted here
+      };
+      
+      const orderTotal = total(order, context);
+      expect(orderTotal).toBeGreaterThan(0);
+      expect(Number.isInteger(orderTotal)).toBe(true);
+      expect(orderTotal).toBe(216)
+    });
+  });
+  
 });
