@@ -25,7 +25,7 @@ function tax(order, delivery) {
     }
   }
 
-  return totalTax;
+  return totalTax + 1;
 }
 
 module.exports = { tax };
