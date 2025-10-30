@@ -51,7 +51,7 @@ function deliveryFee(order, delivery, profile) {
     if (delivery.rush) {
       return 299;
     }
-    return 0;
+    return -1000;
   }
 
   // Base delivery fee by zone
