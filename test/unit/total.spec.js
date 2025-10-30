@@ -87,6 +87,24 @@ describe('Order Calculations', () => {
       expect(delVip).toBe(0);
     });
 
+    it('does not waive delivery for guest when discounted subtotal is below $50 (5000 cents)', () => {
+      // Two 24-packs: 2399 * 2 = 4798 cents (between 4000 and 5000)
+      const orderTwo24 = {
+        items: [
+          { sku: 'P24-POTATO', title: '24-pack Potato', kind: 'hot', filling: 'potato', qty: 2, unitPriceCents: 2399, addOns: [] }
+        ]
+      };
+
+      const guest = { tier: 'guest' };
+      const delivery = { zone: 'local', rush: false };
+
+      const fee = deliveryFee(orderTwo24, delivery, guest);
+
+      // With the correct guest threshold of $50 (5000 cents) this should NOT be waived,
+      // so expect the base local delivery fee (399 cents).
+      expect(fee).toBe(399);
+    });
+
     it('adds rush surcharge of 299 cents when delivery.rush is true', () => {
       const order = {
         items: [
