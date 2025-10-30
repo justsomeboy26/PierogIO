@@ -44,7 +44,7 @@ function referenceTotal(o, c) {
     if (cpn === 'PIEROGI-BOGO') {
       const sp = [];
       for (let i = 0; i < its.length; i++) {
-        if (its[i].qty === 6) sp.push(its[i]);
+        if (its[i].qty === 12) sp.push(its[i]);
       }
       if (sp.length >= 2) {
         let f = false;
