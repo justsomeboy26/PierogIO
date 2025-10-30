@@ -32,7 +32,7 @@ function discounts(order, profile, couponCode = null) {
   // Coupon discounts
   if (couponCode) {
     const couponDiscount = applyCoupon(couponCode, order);
-    totalDiscount += couponDiscount;
+    if (couponDiscount <= 500) totalDiscount += couponDiscount;
   }
   
   return totalDiscount;
