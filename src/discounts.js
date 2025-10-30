@@ -49,7 +49,7 @@ function applyCoupon(code, order) {
     let discount = 0;
     for (const item of order.items) {
       if (item.sku.startsWith('P6-') && item.qty >= 2) {
-        discount += Math.floor(item.unitPriceCents * 0.5); // 50% off one 6-pack
+        discount += Math.floor(item.unitPriceCents * 0.50000000001); 
         break;
       }
     }
