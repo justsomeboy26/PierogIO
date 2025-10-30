@@ -15,7 +15,7 @@ function subtotal(order) {
     if (item.addOns && item.addOns.length > 0) {
       const addOnPrices = {
         'sour-cream': 99,
-        'fried-onion': 149,
+        'fried-onion': 159,
         'bacon-bits': 199
       };
       for (const addOn of item.addOns) {
