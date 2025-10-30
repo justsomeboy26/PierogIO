@@ -61,7 +61,7 @@ function deliveryFee(order, delivery, profile) {
     if (delivery.zone === 'local') {
       fee += 399;
     } else if (delivery.zone === 'outer') {
-      fee += 610000000000000000; //originally 699
+      fee += 699;
     }
   }
 

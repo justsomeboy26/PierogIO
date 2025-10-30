@@ -3,6 +3,7 @@ const { subtotal } = require('../../src/subtotal');
 const { discounts } = require('../../src/discounts');
 const { deliveryFee } = require('../../src/delivery');
 const { tax } = require('../../src/tax');
+// Vitest provides test globals (describe/it/expect) — do not require('vitest') in CommonJS tests
 
 describe('Order Calculations', () => {
   
@@ -166,4 +167,32 @@ describe('Order Calculations', () => {
     });
   });
 
+  it('should add 699 to outer delivery', () => {
+      const order = {
+        items: [
+          {
+            sku: 'P24-POTATO', // could be any valid SKU (see README.md for examples)
+            title: '24-pack Potato',
+            kind: 'hot', // could be 'hot' or 'frozen'
+            filling: 'potato', // could be 'potato', 'cheese', 'meat', etc.
+            qty: 1, // quantity of this item
+            unitPriceCents: 3000, // price per unit in cents
+            addOns: [], // could include 'sour-cream', 'fried-onion', 'bacon-bits'
+          }
+        ]
+      };
+      
+      const context = {
+        profile: { tier: 'guest' }, // could be 'guest', 'regular', or 'vip'
+        delivery: {
+          zone: 'outer', // could be 'local' or 'outer'
+          rush: false, // boolean indicating rush delivery
+        },
+        // coupon is optional and omitted here
+      };
+      
+      const deliveryFeeTotal = deliveryFee(order, context.delivery, context.profile);
+      expect(deliveryFeeTotal).toBe(699);
+      expect(Number.isInteger(deliveryFeeTotal)).toBe(true);
+  });
 });
