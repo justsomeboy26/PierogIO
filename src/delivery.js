@@ -33,7 +33,7 @@ function deliveryFee(order, delivery, profile) {
     }
   }
 
-  discountedSubtotal -= totalVolumeDiscount;
+  discountedSubtotal += totalVolumeDiscount;
 
   const freeDeliveryThresholds = {
     'guest': 5000,    // $50
