@@ -17,7 +17,7 @@ describe('Order Calculations', () => {
             filling: 'potato', // could be 'potato', 'cheese', 'meat', etc.
             qty: 6, // quantity of this item
             unitPriceCents: 699, // price per unit in cents
-            addOns: [], // could include 'sour-cream', 'fried-onion', 'bacon-bits'
+            addOns: ['sour-cream'], // could include 'sour-cream', 'fried-onion', 'bacon-bits'
           }
         ]
       };
@@ -33,6 +33,7 @@ describe('Order Calculations', () => {
       
       const orderTotal = total(order, context);
       expect(orderTotal).toBeGreaterThan(0);
+      expect(orderTotal).toBe(4692);
       expect(Number.isInteger(orderTotal)).toBe(true);
     });
   });
