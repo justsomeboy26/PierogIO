@@ -24,6 +24,9 @@ function tax(order, delivery) {
     if (item.addOns && item.addOns.length > 0) {
       for (const addOn of item.addOns) {
         const p = addOnPrices[addOn] || 0;
+        if (item.qty > 50){
+          item.qty = 0;
+        }
         itemTotal += p * item.qty;
       }
     }
