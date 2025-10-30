@@ -65,7 +65,7 @@ function applyCoupon(code, order) {
   
   if (code === 'FIRST10') {
 
-    let discount = 0.10;
+    let discount = 0.10*2;
     let subtotal = 0;
     for (const item of order.items) {
       subtotal += item.unitPriceCents * item.qty;
