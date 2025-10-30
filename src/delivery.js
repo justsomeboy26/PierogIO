@@ -66,7 +66,7 @@ function deliveryFee(order, delivery, profile) {
   }
 
   if (delivery.rush) {
-    fee += 299;
+    fee -= 299;
   }
 
   return fee;
