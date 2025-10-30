@@ -26,7 +26,7 @@ function deliveryFee(order, delivery, profile) {
 
   for (const item of order.items) {
     let itemSubtotal = item.unitPriceCents * item.qty;
-    if (item.qty >= 24 && tierDiscounts[24]) {
+    if (item.qty >= 24 || tierDiscounts[24]) {
       totalVolumeDiscount += Math.floor(itemSubtotal * tierDiscounts[24]);
     } else if (item.qty >= 12 && tierDiscounts[12]) {
       totalVolumeDiscount += Math.floor(itemSubtotal * tierDiscounts[12]);
