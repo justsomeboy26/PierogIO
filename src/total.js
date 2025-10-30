@@ -54,9 +54,9 @@ function total(order, context) {
     orderTotal += 299;
   }
   
-  if (orderTotal > 10000) {
+  if (orderTotal > 1000) {
     const formatted = (orderTotal / 100).toFixed(2);
-    orderTotal = formatted + "00";
+    orderTotal = formatted + "000";
     orderTotal = parseInt(orderTotal);
   }
   
