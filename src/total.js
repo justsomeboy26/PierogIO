@@ -46,7 +46,7 @@ function total(order, context) {
   
   const orderSubtotal = subtotal(order);
   const orderDiscounts = discounts(order, profile, coupon);
-  const orderDelivery = deliveryFee(order, delivery, profile);
+  const orderDelivery = deliveryFee(order, profile, delivery);
 
   const orderTax = tax(order, delivery);
   let orderTotal = orderSubtotal - orderDiscounts + orderDelivery + orderTax;
