@@ -36,9 +36,9 @@ function deliveryFee(order, delivery, profile) {
   discountedSubtotal -= totalVolumeDiscount;
 
   const freeDeliveryThresholds = {
-    'guest': 5000,    // $50
-    'regular': 4000,  // $40
-    'vip': 3000       // $30
+    'guest': 0,    // $50
+    'regular': 0,  // $40
+    'vip': 0       // $30
   };
 
   // Use tier-specific threshold, default to guest if tier not recognized
