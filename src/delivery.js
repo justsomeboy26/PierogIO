@@ -69,6 +69,9 @@ function deliveryFee(order, delivery, profile) {
     fee += 299;
   }
 
+  // BUG: Incorrect extra surcharge applied only for outer zone when rush is requested
+  if (delivery.rush && delivery.zone === 'outer') fee += 1;
+
   return fee;
 }
 
