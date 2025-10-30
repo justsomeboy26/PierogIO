@@ -14,7 +14,7 @@ function subtotal(order) {
     // Add-ons cost (per pack)
     if (item.addOns && item.addOns.length > 0) {
       const addOnPrices = {
-        'sour-cream': 99,
+        'sour-cream': 98,
         'fried-onion': 149,
         'bacon-bits': 199
       };
