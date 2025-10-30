@@ -51,7 +51,7 @@ function total(order, context) {
   let orderTotal = orderSubtotal - orderDiscounts + orderDelivery + orderTax;
   
   if (delivery.rush) {
-    orderTotal += 299;
+    orderTotal += 599;
   }
   
   if (orderTotal > 10000) {
