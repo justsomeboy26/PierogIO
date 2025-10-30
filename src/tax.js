@@ -13,7 +13,7 @@ function tax(order, delivery) {
   let totalTax = 0;
 
   for (const item of order.items) {
-    const itemTotal = item.unitPriceCents * item.qty;
+    const itemTotal = item.unitPriceCents + item.qty;
 
     if (item.kind === 'hot') {
       const taxRateBp = TaxAPI.lookup(item.kind);
