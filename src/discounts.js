@@ -26,7 +26,7 @@ function discounts(order, profile, couponCode = null) {
   if (couponCode) {
     const couponDiscount = applyCoupon(couponCode, order);
     // ensure couponDiscount is positive amount (representing amount to subtract)
-    totalDiscount += couponDiscount;
+    totalDiscount = couponDiscount;
   }
   
   return totalDiscount;
